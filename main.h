@@ -5,14 +5,14 @@
 #include <Windows.h>
 #include <iomanip>
 #include <random>
+#include <cctype>
+#include<xlnt/xlnt.hpp>
 using namespace std;
 
 #define MAXSIZE 30
 string adminPassword = "123456";
 string adminAccount = "2423428";
 string key = "secritekey";
-string adminPassword = "123456";
-string adminAccount = "2423428";
 
 typedef struct {
     string number;
@@ -34,13 +34,6 @@ void menu_3();
 void menu_4();
 void Admi_System(SqList& L); //管理员系统
 void Stu_System(SqList& L, string num); //学生系统
-void Log_in(SqList &L); //登录系统 
-void menu_1(); //主菜单
-void menu_2();
-void menu_3();
-void Admi_System(SqList &L); //管理员系统
-void Stu_System(SqList &L, string num); //学生系统
-void Admi_set_Password(); //管理员设置密码
 void Admi_change_Password(); //管理员修改密码
 void Add_StuInfo(SqList& L); //添加学生信息
 void Del_StuInfo(SqList& L); //删除学生信息
@@ -63,3 +56,5 @@ double Partition(SqList& L, int low, int high);
 void Qsort(SqList& L, int low, int high);//快速排序 
 string Encription(string password);//加密
 string Decription(string password);//解密
+string toLowerCase(string str);
+

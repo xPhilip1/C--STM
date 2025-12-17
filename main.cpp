@@ -100,35 +100,6 @@ int main()
     }
     admfile.close();
     setTextColor(COLOR_CYAN);
-    ifstream infile("Stu_data.txt");
-    if (!infile.is_open())
-    {
-        cout << "the txt subject is blank！" << endl;
-    }
-    else
-    {
-        Student temp;
-        while (infile >> temp.number >> temp.name >> temp.sex >> temp.age >> temp.grade)
-        {
-            if (L.length >= MAXSIZE) break;
-            L.Stu[L.length++] = temp;
-        }
-    }
-    infile.close();
-    ifstream admfile("Adm_password.txt");
-    if (!admfile.is_open())
-    {
-        cout << "the txt subject is blank！" << endl;
-    }
-    else
-    {
-        string readPass;
-        if (admfile >> readPass)
-            adminPassword = readPass;
-    }
-    admfile.close();
-    setTextColor(COLOR_CYAN);
-    //Output_AllStuInfo(L);
     while (1)
     {
         Log_in(L);
@@ -137,7 +108,6 @@ int main()
 }
 
 void Log_in(SqList& L)
-void Log_in(SqList &L)
 {
     string num;
     int choice;
@@ -150,22 +120,22 @@ void Log_in(SqList &L)
     switch (choice)
     {
     case 0: setTextColor(COLOR_CYAN);
-            cout << "--Looking forward your next use!--" << endl;
-            setTextColor(COLOR_WHITE);
-            exit(0);
-            break;
+        cout << "--Looking forward your next use!--" << endl;
+        setTextColor(COLOR_WHITE);
+        exit(0);
+        break;
     case 1: cout << "please input account" << endl;
-            cout << "account : ";
-            setTextColor(2);
-            cin >> num;
-            setTextColor(COLOR_WHITE);
-            if (num == adminAccount)
-                Admi_System(L);
-            else
-                Stu_System(L, num);
-            break;
+        cout << "account : ";
+        setTextColor(2);
+        cin >> num;
+        setTextColor(COLOR_WHITE);
+        if (num == adminAccount)
+            Admi_System(L);
+        else
+            Stu_System(L, num);
+        break;
     default: cout << "error input, please input again！！" << endl;
-            break;
+        break;
     }
     cout << endl;
 }
@@ -263,11 +233,6 @@ void Stu_System(SqList& L, string num)
     }
     cout << endl;
 }
-    setTextColor(COLOR_WHITE);
-    cout << "input： 0 -exit   |   1 -Log in" << endl;
-    cout << "choose : ";
-    setTextColor(2);
-    cin >> choice;
 
 void Admi_System(SqList& L)
 {
@@ -292,14 +257,14 @@ void Admi_System(SqList& L)
             setTextColor(COLOR_WHITE);
             switch (choice)
             {
-                case 0: return; break;
-                case 1: Admi_change_Password(); break;
-                case 2: View_StuInfo(L); break;
-                case 3: Add_StuInfo(L); break;
-                case 4: Del_StuInfo(L); break;
-                case 5: Change_StuInfo(L); break;
-                case 6: View_Grade(L); break;
-                default: cout << "error input!! pleaase input again" << endl; break;
+            case 0: return; break;
+            case 1: Admi_change_Password(); break;
+            case 2: View_StuInfo(L); break;
+            case 3: Add_StuInfo(L); break;
+            case 4: Del_StuInfo(L); break;
+            case 5: Change_StuInfo(L); break;
+            case 6: View_Grade(L); break;
+            default: cout << "error input!! pleaase input again" << endl; break;
             }
         }
         cout << "you have ";
@@ -338,13 +303,6 @@ void Admi_System(SqList& L)
                 cout << "your password is " << adminPassword << endl;
             else
                 cout << "you really have no chance!!" << endl;
-    setTextColor(COLOR_WHITE);
-    switch (choice)
-    {
-    case 0: setTextColor(COLOR_CYAN);
-            cout << "-Looking forward your next use!-" << endl;
-            setTextColor(COLOR_WHITE);
-            exit(0);
             break;
         }
         else
@@ -373,288 +331,364 @@ void Change_StuInfo(SqList& L)
                 chaFile << L.Stu[i].number << " " << L.Stu[i].name << " " << L.Stu[i].sex << " " << L.Stu[i].age << " " << L.Stu[i].grade << endl;
             chaFile.close();
             return;
-    case 1: cout << "--please input account--" << endl;
-            cout << "account : ";
-            setTextColor(2);
-            cin >> num;
-            setTextColor(COLOR_WHITE);
-            if (num == adminAccount)
-                Admi_System(L);
-            else
-                Stu_System(L, num);
             break;
         }
         case 1: {
             cout << "please input the student ID you want to change" << endl;
-            cout << "old ID : ";
-            setTextColor(2);
-            cin >> old_number;
-            setTextColor(COLOR_WHITE);
-            int cha_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == old_number)
-                {
-                    cha_index = i;
-                    break;
-                }
-            }
-            if (cha_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "new ID : ";
-            setTextColor(2);
-            cin >> new_number;
-            setTextColor(COLOR_WHITE);
-            if (old_number == new_number)
-            {
-                cout << "the new ID can't be the same as old ID, changed unsuccessfully!!" << endl;
-                continue;
-            }
-            bool dup_num = false;
-            for (int i = 0; i < L.length; i++)
-            {
-                if (L.Stu[i].number == new_number)
-                {
-                    dup_num = true;
-                    cout << "the new student ID already exists, changed unsuccessfully!!" << endl;
-                    break;
-                }
-            }
-            if (!dup_num)
-            {
-                L.Stu[cha_index].number = new_number;
-                setTextColor(COLOR_CYAN);
-                cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-                printColorText("---------------------------------------------------", COLOR_CYAN);
-                cout << endl;
-                setTextColor(COLOR_WHITE);
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
                 setTextColor(2);
-                cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                cin >> choice;
                 setTextColor(COLOR_WHITE);
-                printColorText("---------------------------------------------------", COLOR_CYAN);
-                cout << endl;
-                cout << "changed successfully!!" << endl;
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
+                {
+                    cout << "old ID : ";
+                    setTextColor(2);
+                    cin >> old_number;
+                    setTextColor(COLOR_WHITE);
+                    int cha_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == old_number)
+                        {
+                            cha_index = i;
+                            break;
+                        }
+                    }
+                    if (cha_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "new ID : ";
+                    setTextColor(2);
+                    cin >> new_number;
+                    setTextColor(COLOR_WHITE);
+                    if (old_number == new_number)
+                    {
+                        cout << "the new ID can't be the same as old ID, changed unsuccessfully!!" << endl;
+                        continue;
+                    }
+                    bool dup_num = false;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == new_number)
+                        {
+                            dup_num = true;
+                            cout << "the new student ID already exists, changed unsuccessfully!!" << endl;
+                            break;
+                        }
+                    }
+                    if (!dup_num)
+                    {
+                        L.Stu[cha_index].number = new_number;
+                        setTextColor(COLOR_CYAN);
+                        cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                        printColorText("---------------------------------------------------", COLOR_CYAN);
+                        cout << endl;
+                        setTextColor(COLOR_WHITE);
+                        setTextColor(2);
+                        cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                        setTextColor(COLOR_WHITE);
+                        printColorText("---------------------------------------------------", COLOR_CYAN);
+                        cout << endl;
+                        cout << "changed successfully!!" << endl;
+                    }
+                    break;
+                }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            break;
+            
         }
         case 2: {
             cout << "please input the student ID to modify name" << endl;
-            cout << "student ID : ";
-            setTextColor(2);
-            cin >> old_number;
-            setTextColor(COLOR_WHITE);
-            int cha_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == old_number)
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
+                setTextColor(2);
+                cin >> choice;
+                setTextColor(COLOR_WHITE);
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
                 {
-                    cha_index = i;
-                    break;
+                    cout << "student ID : ";
+                    setTextColor(2);
+                    cin >> old_number;
+                    setTextColor(COLOR_WHITE);
+                    int cha_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == old_number)
+                        {
+                            cha_index = i;
+                            break;
+                        }
+                    }
+                    if (cha_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "new name : ";
+                    setTextColor(2);
+                    cin >> new_name;
+                    setTextColor(COLOR_WHITE);
+                    if (L.Stu[cha_index].name == new_name)
+                    {
+                        cout << "the new name can't be the same as old name, changed unsuccessfully!!" << endl;
+                        continue;
+                    }
+                    L.Stu[cha_index].name = new_name;
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "changed successfully!!" << endl;
+                    break;    
                 }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            if (cha_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "new name : ";
-            setTextColor(2);
-            cin >> new_name;
-            setTextColor(COLOR_WHITE);
-            if (L.Stu[cha_index].name == new_name)
-            {
-                cout << "the new name can't be the same as old name, changed unsuccessfully!!" << endl;
-                continue;
-            }
-            L.Stu[cha_index].name = new_name;
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "changed successfully!!" << endl;
-            break;
+            
         }
         case 3: {
             cout << "please input the student ID to modify sex" << endl;
-            cout << "student ID : ";
-            setTextColor(2);
-            cin >> old_number;
-            setTextColor(COLOR_WHITE);
-            int cha_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == old_number)
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
+                setTextColor(2);
+                cin >> choice;
+                setTextColor(COLOR_WHITE);
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
                 {
-                    cha_index = i;
+                    cout << "student ID : ";
+                    setTextColor(2);
+                    cin >> old_number;
+                    setTextColor(COLOR_WHITE);
+                    int cha_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == old_number)
+                        {
+                            cha_index = i;
+                            break;
+                        }
+                    }
+                    if (cha_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    if (L.Stu[cha_index].sex == "male")
+                        L.Stu[cha_index].sex = "female";
+                    else
+                        L.Stu[cha_index].sex = "male";
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "changed successfully!!" << endl;
                     break;
                 }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            if (cha_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            if (L.Stu[cha_index].sex == "male")
-                L.Stu[cha_index].sex = "female";
-            else
-                L.Stu[cha_index].sex = "male";
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "changed successfully!!" << endl;
-            break;
+            
         }
         case 4: {
             cout << "please input the student ID to modify age" << endl;
-            cout << "student ID : ";
-            setTextColor(2);
-            cin >> old_number;
-            setTextColor(COLOR_WHITE);
-            int cha_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == old_number)
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
+                setTextColor(2);
+                cin >> choice;
+                setTextColor(COLOR_WHITE);
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
                 {
-                    cha_index = i;
+                    cout << "student ID : ";
+                    setTextColor(2);
+                    cin >> old_number;
+                    setTextColor(COLOR_WHITE);
+                    int cha_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == old_number)
+                        {
+                            cha_index = i;
+                            break;
+                        }
+                    }
+                    if (cha_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "new age : ";
+                    setTextColor(2);
+                    cin >> new_age;
+                    setTextColor(COLOR_WHITE);
+                    if (L.Stu[cha_index].age == new_age)
+                    {
+                        cout << "the new age can't be the same as old age, changed unsuccessfully!!" << endl;
+                        continue;
+                    }
+                    L.Stu[cha_index].age = new_age;
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "changed successfully!!" << endl;
                     break;
                 }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            if (cha_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "new age : ";
-            setTextColor(2);
-            cin >> new_age;
-            setTextColor(COLOR_WHITE);
-            if (L.Stu[cha_index].age == new_age)
-            {
-                cout << "the new age can't be the same as old age, changed unsuccessfully!!" << endl;
-                continue;
-            }
-            L.Stu[cha_index].age = new_age;
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "changed successfully!!" << endl;
-            break;
+            
         }
         case 5: {
             cout << "please input the student ID to modify grade" << endl;
-            cout << "student ID : ";
-            setTextColor(2);
-            cin >> old_number;
-            setTextColor(COLOR_WHITE);
-            int cha_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == old_number)
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
+                setTextColor(2);
+                cin >> choice;
+                setTextColor(COLOR_WHITE);
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
                 {
-                    cha_index = i;
+                    cout << "student ID : ";
+                    setTextColor(2);
+                    cin >> old_number;
+                    setTextColor(COLOR_WHITE);
+                    int cha_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == old_number)
+                        {
+                            cha_index = i;
+                            break;
+                        }
+                    }
+                    if (cha_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "new grade : ";
+                    setTextColor(2);
+                    cin >> new_grade;
+                    setTextColor(COLOR_WHITE);
+                    if (L.Stu[cha_index].grade == new_grade)
+                    {
+                        cout << "the new grade can't be the same as old grade, changed unsuccessfully!!" << endl;
+                        continue;
+                    }
+                    L.Stu[cha_index].grade = new_grade;
+                    setTextColor(COLOR_CYAN);
+                    cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    setTextColor(COLOR_WHITE);
+                    setTextColor(2);
+                    cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
+                    setTextColor(COLOR_WHITE);
+                    printColorText("---------------------------------------------------", COLOR_CYAN);
+                    cout << endl;
+                    cout << "changed successfully!!" << endl;
                     break;
                 }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            if (cha_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "new grade : ";
-            setTextColor(2);
-            cin >> new_grade;
-            setTextColor(COLOR_WHITE);
-            if (L.Stu[cha_index].grade == new_grade)
-            {
-                cout << "the new grade can't be the same as old grade, changed unsuccessfully!!" << endl;
-                continue;
-            }
-            L.Stu[cha_index].grade = new_grade;
-            setTextColor(COLOR_CYAN);
-            cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            setTextColor(COLOR_WHITE);
-            setTextColor(2);
-            cout << left << setw(12) << L.Stu[cha_index].number.c_str() << setw(12) << L.Stu[cha_index].name.c_str() << setw(8) << L.Stu[cha_index].sex.c_str() << setw(8) << L.Stu[cha_index].age << setw(12) << L.Stu[cha_index].grade << endl;
-            setTextColor(COLOR_WHITE);
-            printColorText("---------------------------------------------------", COLOR_CYAN);
-            cout << endl;
-            cout << "changed successfully!!" << endl;
-            break;
+            
         }
         default: cout << "error input!! please input again" << endl; break;
         }
@@ -683,28 +717,45 @@ void Del_StuInfo(SqList& L)
         else if (choice == 1)
         {
             cout << "please input the ID of the student you want to delete" << endl;
-            cout << "student ID : ";
-            setTextColor(2);
-            cin >> de_num;
-            setTextColor(COLOR_WHITE);
-            int de_index = -1;
-            for (int i = 0; i < L.length; i++)
+            int choice;
+            while (1)
             {
-                if (L.Stu[i].number == de_num)
+                cout << "input 0 -exit  |  1 -continue" << endl;
+                cout << "choose : ";
+                setTextColor(2);
+                cin >> choice;
+                setTextColor(COLOR_WHITE);
+                if (choice == 0)
+                    return;
+                else if (choice == 1)
                 {
-                    de_index = i;
-                    break;
+                    cout << "student ID : ";
+                    setTextColor(2);
+                    cin >> de_num;
+                    setTextColor(COLOR_WHITE);
+                    int de_index = -1;
+                    for (int i = 0; i < L.length; i++)
+                    {
+                        if (L.Stu[i].number == de_num)
+                        {
+                            de_index = i;
+                            break;
+                        }
+                    }
+                    if (de_index == -1)
+                    {
+                        cout << "have no information of the student" << endl;
+                        continue;
+                    }
+                    for (int i = de_index; i < L.length - 1; i++)
+                        L.Stu[i] = L.Stu[i + 1];
+                    L.length--;
+                    cout << "the student information deleted successfully!" << endl;
                 }
+                else
+                    cout << "error input!! please input again" << endl;
             }
-            if (de_index == -1)
-            {
-                cout << "have no information of the student" << endl;
-                continue;
-            }
-            for (int i = de_index; i < L.length - 1; i++)
-                L.Stu[i] = L.Stu[i + 1];
-            L.length--;
-            cout << "the student information deleted successfully!" << endl;
+            
             ofstream delFile("Stu_data.txt", ios::out | ios::trunc);
             for (int i = 0; i < L.length; i++)
                 delFile << L.Stu[i].number << " " << L.Stu[i].name << " " << L.Stu[i].sex << " " << L.Stu[i].age << " " << L.Stu[i].grade << endl;
@@ -844,24 +895,6 @@ void View_Gra_male(SqList& L)
             cout << "error input!! please input again" << endl;
     }
 }
-    default: cout << "--error input, please input again！！--" << endl;
-            break;
-    }
-    cout << endl;
-}
-void menu_1()
-{
-    setTextColor(COLOR_CYAN);
-    cout << "--welcome to Administrator's menu--" << endl;
-    setTextColor(COLOR_WHITE);
-    cout << "0 -exit" << endl;
-    cout << "1 -change the password" << endl;
-    cout << "2 -view the student's information" << endl;
-    cout << "3 -add student's information" << endl;
-    cout << "4 -delete student's information" << endl;
-    cout << "5 -change student's information" << endl;
-    cout << "6 -view the student's grade" << endl;
-}
 
 void View_StuInfo(SqList& L)
 {
@@ -875,26 +908,15 @@ void View_StuInfo(SqList& L)
         setTextColor(COLOR_WHITE);
         switch (choice)
         {
-            case 0: return; break;
-            case 1: Output_AllStuInfo(L); break;
-            case 2: View_Stu_number(L); break;
-            case 3: View_Stu_name(L); break;
-            case 4: View_Stu_las_name(L); break;
-            case 5: View_Stu_grade(L); break;
-            default: cout << "error input!! please inpuit again" << endl; break;
+        case 0: return; break;
+        case 1: Output_AllStuInfo(L); break;
+        case 2: View_Stu_number(L); break;
+        case 3: View_Stu_name(L); break;
+        case 4: View_Stu_las_name(L); break;
+        case 5: View_Stu_grade(L); break;
+        default: cout << "error input!! please inpuit again" << endl; break;
         }
     }
-void menu_2()
-{
-    setTextColor(COLOR_CYAN);
-    cout << "-Student's Information-" << endl;
-    setTextColor(COLOR_WHITE);
-    cout << "0 -exit" << endl;
-    cout << "1 -view all students' information" << endl;
-    cout << "2 -search student by number" << endl;
-    cout << "3 -search student by name" << endl;
-    cout << "4 -search students with the last name" << endl;
-    cout << "5 -search student in a grade range" << endl;
 }
 
 void View_Stu_grade(SqList& L)
@@ -952,16 +974,6 @@ void View_Stu_grade(SqList& L)
             cout << "error input!! please input again" << endl;
     }
 }
-void menu_3()
-{
-    setTextColor(COLOR_CYAN);
-    cout << "-Students' Grade-" << endl;
-    setTextColor(COLOR_WHITE);
-    cout << "0 -exit" << endl;
-    cout << "1 -pass rate for male students" << endl;
-    cout << "2 -pass rate for female students" << endl;
-    cout << "3 -pass rate for all students" << endl;
-}
 
 void View_Stu_las_name(SqList& L)
 {
@@ -992,7 +1004,7 @@ void View_Stu_las_name(SqList& L)
             for (int i = 0; i < L.length; i++)
             {
                 Student& s = L.Stu[i];
-                if (s.name.substr(0,3) == lastname)
+                if (s.name.substr(0, 3) == lastname)
                 {
                     sum = true;
                     setTextColor(2);
@@ -1008,38 +1020,6 @@ void View_Stu_las_name(SqList& L)
         else
             cout << "error input!! please input again" << endl;
     }
-void Stu_System(SqList &L, string num)
-{
-    int choice;
-    while (1)
-    {
-        cout << "input 0 -exit  |  1 -view information" << endl;
-        cout << "choose : ";
-        setTextColor(2);
-        cin >> choice;
-        setTextColor(COLOR_WHITE);
-        if (choice == 0)
-            return;
-        else if (choice == 1)
-        {
-            for (int i = 0; i < L.length; i++)
-            {
-                Student& s = L.Stu[i];
-                if (s.number == num)
-                {
-                    setTextColor(2);
-                    cout << left << setw(12) << s.number.c_str() << setw(12) << s.name.c_str() << setw(8) << s.sex.c_str() << setw(8) << s.age << setw(12) << s.grade << endl;
-                    setTextColor(COLOR_WHITE);
-                    break;
-                }
-                if (i == L.length - 1)
-                    cout << "error! have no information of this student" << endl;
-            }
-        }
-        else
-            cout << "error input!!" << endl;
-    }
-    cout << endl;
 }
 
 void View_Stu_name(SqList& L)
@@ -1132,48 +1112,6 @@ void View_Stu_number(SqList& L)
         else
             cout << "error input!! please input again" << endl;
     }
-void Admi_System(SqList &L)
-{
-    string Pass;
-    int time = 3;
-    while(time--)
-    {
-        cout << "--please input the password--" << endl;
-        cout << "input : ";
-        setTextColor(2);
-        cin >> Pass;
-        setTextColor(COLOR_WHITE);
-        while (Pass == adminPassword)
-        {
-            cout << endl;
-            menu_1();
-            time = 3;
-            int choice;
-            cout << "choose : ";
-            setTextColor(2);
-            cin >> choice;
-            setTextColor(COLOR_WHITE);
-            switch (choice)
-            {
-                case 0: return; break;
-                case 1: Admi_change_Password(); break;
-                //case 2: View_StuInfo(L); break;
-                //case 3: Add_StuInfo(L); break;
-                //case 4: Del_StuInfo(L); break;
-                //case 5: Change_StuInfo(L); break;
-                //case 6: View_Grade(L); break;
-                default: cout << "error input!! pleaase input again" << endl;break;
-            }
-            return;
-        }
-        cout << "error input!, only ";
-        setTextColor(4);
-        cout << time;
-        setTextColor(COLOR_WHITE);
-        cout << " chances remain !" << endl;
-    }
-    cout << "you have no chance !!!" << endl;
-    return;
 }
 
 void Add_StuInfo(SqList& L)
@@ -1185,13 +1123,18 @@ void Add_StuInfo(SqList& L)
     Student s;
     while (1)
     {
-        cout << "input 0 -exit  |  1 -continue" << endl;
+        cout << "input 0 -exit | 1 -add by hand" << endl;
         cout << "choose : ";
         setTextColor(2);
         cin >> choice;
         setTextColor(COLOR_WHITE);
         if (choice == 0)
         {
+            ofstream addfile("Stu_data.txt", ios::out | ios::app);
+            if (!addfile.is_open())
+                cout << "txt opend unsuccessfully!! can't save the new student" << endl;
+            addfile << s.number << " " << s.name << " " << s.sex << " " << s.age << " " << s.grade << endl;
+            addfile.close();
             Qsort(L, 0, L.length - 1);
             return;
         }
@@ -1206,7 +1149,7 @@ void Add_StuInfo(SqList& L)
             setTextColor(2);
             cin >> s.name;
             setTextColor(COLOR_WHITE);
-            cout << "sex : ";
+            cout << "sex(male/female) : ";
             setTextColor(2);
             cin >> s.sex;
             setTextColor(COLOR_WHITE);
@@ -1223,6 +1166,7 @@ void Add_StuInfo(SqList& L)
                 cout << "grade must from 0 to 100!!" << endl;
                 continue;
             }
+            s.sex = toLowerCase(s.sex);
             if (L.length >= MAXSIZE)
             {
                 cout << "Student list is full, added unsuccessfully!!" << endl;
@@ -1230,11 +1174,6 @@ void Add_StuInfo(SqList& L)
             }
             L.Stu[L.length] = s;
             L.length++;
-            ofstream addfile("Stu_data.txt", ios::out | ios::app);
-            if (!addfile.is_open())
-                cout << "txt opend unsuccessfully!! can't save the new student" << endl;
-            addfile << s.number << " " << s.name << " " << s.sex << " " << s.age << " " << s.grade << endl;
-            addfile.close();
             cout << "added successfully!!" << endl;
         }
         else
@@ -1258,40 +1197,40 @@ void Admi_change_Password()
     {
     case 0: return; break;
     case 1: cout << "please input the old password" << endl;
+        cout << "input : ";
+        setTextColor(2);
+        cin >> old_password;
+        setTextColor(COLOR_WHITE);
+        while (old_password == adminPassword)
+        {
+            string save_password;
+            cout << "please input the new password" << endl;
             cout << "input : ";
             setTextColor(2);
-            cin >> old_password;
+            cin >> new_password;
             setTextColor(COLOR_WHITE);
-            while (old_password == adminPassword)
+            cout << "please confirm the new password" << endl;
+            cout << "input : ";
+            setTextColor(2);
+            cin >> confirm_password;
+            setTextColor(COLOR_WHITE);
+            if (new_password == confirm_password)
             {
-                string save_password;
-                cout << "please input the new password" << endl;
-                cout << "input : ";
-                setTextColor(2);
-                cin >> new_password;
-                setTextColor(COLOR_WHITE);
-                cout << "please confirm the new password" << endl;
-                cout << "input : ";
-                setTextColor(2);
-                cin >> confirm_password;
-                setTextColor(COLOR_WHITE);
-                if (new_password == confirm_password)
-                {
-                    save_password = Encription(new_password);
-                    ofstream outfile("Adm_password.txt");
-                    if (!outfile.is_open())
-                        cout << "txt opend unsuccessfully!! can't save the new password" << endl;
-                    outfile << save_password;
-                    outfile.close();
-                    adminPassword = new_password;
-                    cout << "password changed successfully!!" << endl;
-                    return;
-                }
-                else
-                    cout << "the two inputs don't match!! please input again" << endl;
+                save_password = Encription(new_password);
+                ofstream outfile("Adm_password.txt");
+                if (!outfile.is_open())
+                    cout << "txt opend unsuccessfully!! can't save the new password" << endl;
+                outfile << save_password;
+                outfile.close();
+                adminPassword = new_password;
+                cout << "password changed successfully!!" << endl;
+                return;
             }
-            cout << "old password is wrong, you can't change the password" << endl;
-            break;
+            else
+                cout << "the two inputs don't match!! please input again" << endl;
+        }
+        cout << "old password is wrong, you can't change the password" << endl;
+        break;
     default:cout << "error input!! please input again" << endl; break;
     }
 }
@@ -1300,67 +1239,6 @@ void Output_AllStuInfo(SqList& L)
 {
     setTextColor(COLOR_CYAN);
     cout << left << setw(12) << "学号" << setw(12) << "姓名" << setw(12) << "性别" << setw(12) << "年龄" << setw(12) << "成绩" << endl;
-void Admi_change_Password()
-{
-    string new_password, old_password, confirm_password;
-    int choice;
-    setTextColor(COLOR_CYAN);
-    cout << "-Change The Administrator's Password-" << endl;
-    setTextColor(COLOR_WHITE);
-    cout << "input 0 -exit | 1 -continue" << endl;
-    cout << "choose : ";
-    setTextColor(2);
-    cin >> choice;
-    setTextColor(COLOR_WHITE);
-    switch (choice)
-    {
-    case 0: return; break;
-    case 1: cout << "please input the old password" << endl;
-            cout << "input : ";
-            setTextColor(2);
-            cin >> old_password;
-            setTextColor(COLOR_WHITE);
-            while(old_password == adminPassword)
-            {
-                cout << "please input the new password" << endl;
-                cout << "input : ";
-                setTextColor(2);
-                cin >> new_password;
-                setTextColor(COLOR_WHITE);
-                cout << "please confirm the new password" << endl;
-                cout << "input : ";
-                setTextColor(2);
-                cin >> confirm_password;
-                setTextColor(COLOR_WHITE);
-                if (new_password == confirm_password)
-                {
-                    ofstream outfile("Adm_password.txt");
-                    if (!outfile.is_open())
-                        cout << "txt opend unsuccessfully!! can't save the new password" << endl;
-                    outfile << new_password;
-                    outfile.close();
-                    adminPassword = new_password;
-                    cout << "password changed successfully!!" << endl;
-                    return;
-                }
-                else
-                    cout << "the two inputs don't match!! please input again" << endl;
-            }
-            cout << "old password is wrong, you can't change the password" << endl;
-            break;
-    default:cout << "error input!! please input again" << endl; break;
-    }
-}
-
-void Output_AllStuInfo(SqList& L)
-{
-    cout << setiosflags(ios::left)  // 基础左对齐，配合居中逻辑
-        << setw(12) << setiosflags(ios::internal) << "学号"  // 学号列居中，占12字符
-        << setw(12) << setiosflags(ios::internal) << "姓名"  // 姓名列居中，占10字符
-        << setw(12) << setiosflags(ios::internal) << "性别"  // 性别列居中，占6字符
-        << setw(12) << setiosflags(ios::internal) << "年龄"  // 年龄列居中，占6字符
-        << setw(12) << setiosflags(ios::internal) << "成绩"  // 成绩列居中，占8字符
-        << resetiosflags(ios::internal) << endl;  // 重置对齐标志
     printColorText("---------------------------------------------------", COLOR_CYAN);
     cout << endl;
     setTextColor(COLOR_WHITE);
@@ -1372,13 +1250,6 @@ void Output_AllStuInfo(SqList& L)
         else
             setTextColor(4);
         cout << left << setw(12) << s.number.c_str() << setw(12) << s.name.c_str() << setw(8) << s.sex.c_str() << setw(8) << s.age << setw(12) << s.grade << endl;
-        cout << setiosflags(ios::left)  // 基础左对齐，配合居中逻辑
-             << setw(12) << setiosflags(ios::internal) << s.number.c_str()  // 学号列居中，占12字符
-             << setw(12) << setiosflags(ios::internal) << s.name.c_str()  // 姓名列居中，占10字符
-             << setw(8)  << setiosflags(ios::internal) << s.sex.c_str() // 性别列居中，占6字符
-             << setw(8)  << setiosflags(ios::internal) << s.age  // 年龄列居中，占6字符
-             << setw(12) << setiosflags(ios::internal) << fixed << setprecision(1) << s.grade  // 成绩列居中，占8字符
-             << resetiosflags(ios::internal) << endl;  // 重置对齐标志
         setTextColor(COLOR_WHITE);
     }
     printColorText("---------------------------------------------------", COLOR_CYAN);
@@ -1429,4 +1300,11 @@ void Qsort(SqList& L, int low, int high)
         Qsort(L, low, pivotloc - 1);
         Qsort(L, pivotloc + 1, high);
     }
+}
+
+string toLowerCase(string str) {
+    for (char& c : str) {  // 遍历每个字符（引用修改原字符）
+        c = std::tolower(static_cast<unsigned char>(c));
+    }
+    return str;
 }
